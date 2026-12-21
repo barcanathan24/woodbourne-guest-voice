@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guest Voice — Woodbourne Resort, Goa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <!-- Full-Screen Top Resort Image Banner -->
+      <header class="hero-image-wrap">
+        <img src="resort.jpeg" alt="Woodbourne Resort, Goa" class="hero-img" />
+        <div class="hero-scrim"></div>
+        <div class="hero-text">
+          <p class="hero-kicker">Woodbourne Resort • Goa</p>
+          <h1>Guest Voice</h1>
+          <p class="hero-sub">Share a concern or compliment so our team can take care of you.</p>
+        </div>
+        <div class="badge" aria-hidden="true">
+          <span>🌴</span>
+        </div>
+      </header>
+
+      <div class="card-body">
+        <!-- Mode Switcher -->
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-mode="complaint" role="tab" aria-selected="true">
+            Report a Problem
+          </button>
+          <button type="button" class="tab" data-mode="feedback" role="tab" aria-selected="false">
+            Share Feedback
+          </button>
+        </div>
+
+        <form id="guestForm" novalidate>
+          <!-- Guest Details -->
+          <div class="grid-2">
+            <div class="field">
+              <label for="guestName">Guest Name <span class="req">*</span></label>
+              <input id="guestName" type="text" placeholder="e.g. Rahul Sharma" required />
+            </div>
+            <div class="field">
+              <label for="roomNumber">Room Number <span class="req">*</span></label>
+              <input id="roomNumber" type="text" placeholder="e.g. 204" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="contactNumber">Contact Number <span class="opt">(optional)</span></label>
+            <input id="contactNumber" type="tel" placeholder="e.g.+91 98765 43210" />
+          </div>
+
+          <label class="consent-row">
+            <input id="consentCheck" type="checkbox" />
+            <span>I consent to receive resolution updates on my contact number.</span>
+          </label>
+
+          <!-- Complaint-only fields -->
+          <div id="complaintSection">
+            <div class="field">
+              <label>What is it about? <span class="req">*</span></label>
+              <div class="pill-grid" id="categoryGrid">
+                <button type="button" class="pill active" data-value="Housekeeping" data-dept="Housekeeping" data-priority="Normal">Housekeeping</button>
+                <button type="button" class="pill" data-value="Front Office" data-dept="Front Office" data-priority="Normal">Front Office</button>
+                <button type="button" class="pill" data-value="Food and Beverage" data-dept="F&B Service" data-priority="Normal">Food and Beverage</button>
+                <button type="button" class="pill" data-value="Restaurant" data-dept="Restaurant" data-priority="Normal">Restaurant</button>
+                <button type="button" class="pill" data-value="Maintenance" data-dept="Engineering" data-priority="High">Maintenance</button>
+                <button type="button" class="pill" data-value="Room Service" data-dept="Room Service" data-priority="Normal">Room Service</button>
+                <button type="button" class="pill" data-value="Cleanliness and Hygiene" data-dept="Housekeeping" data-priority="High">Cleanliness and Hygiene</button>
+                <button type="button" class="pill" data-value="Staff Behaviour" data-dept="HR / Guest Relations" data-priority="High">Staff Behaviour</button>
+                <button type="button" class="pill" data-value="Facilities and Amenities" data-dept="Operations" data-priority="Normal">Facilities and Amenities</button>
+                <button type="button" class="pill" data-value="Other" data-dept="Management" data-priority="Normal">Other</button>
+                <button type="button" class="pill" data-value="General Service" data-dept="Guest Relations" data-priority="Normal">General Service</button>
+               <button type="button" class="pill" data-value="Security" data-dept="Security" data-priority="Urgent">Security</button>
+              </div>
+              <p class="meta-hint">Department: <strong id="deptPreview">Housekeeping</strong> • Priority: <strong id="priorityPreview">Normal</strong></p>
+            </div>
+
+            <label class="urgent-toggle">
+              <input id="urgentCheck" type="checkbox" />
+              <span>This needs immediate attention</span>
+            </label>
+          </div>
+
+          <!-- Feedback-only fields -->
+          <div id="feedbackSection" class="hidden">
+            <div class="field">
+              <label>Feedback Type <span class="req">*</span></label>
+              <div class="pill-grid" id="feedbackTypeGrid">
+                <button type="button" class="pill active" data-value="Positive feedback">Positive feedback</button>
+                <button type="button" class="pill" data-value="Compliment">Compliment</button>
+                <button type="button" class="pill" data-value="Suggestion">Suggestion</button>
+                <button type="button" class="pill" data-value="Service improvement">Service improvement</button>
+                <button type="button" class="pill" data-value="General comment">General comment</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Rating <span class="opt">(optional)</span></label>
+              <div class="stars" id="starRating" aria-label="Star rating">
+                <button type="button" data-star="1">★</button>
+                <button type="button" data-star="2">★</button>
+                <button type="button" data-star="3">★</button>
+                <button type="button" data-star="4">★</button>
+                <button type="button" data-star="5">★</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="field">
+            <div class="label-row">
+              <label for="message" id="messageLabel">What happened? <span class="req">*</span></label>
+              <span class="counter"><span id="charCount">0</span>/600</span>
+            </div>
+            <textarea id="message" maxlength="600" rows="4" placeholder="Please share the details so we can help quickly..." required></textarea>
+          </div>
+
+          <p id="errorBox" class="error-box hidden" role="alert"></p>
+
+          <!-- Dual Send Buttons -->
+          <div class="actions">
+            <button type="button" id="whatsappBtn" class="btn btn-whatsapp">
+              Send on WhatsApp
+            </button>
+            <button type="button" id="emailBtn" class="btn btn-email">
+              Send via Email
+            </button>
+          </div>
+
+          <p class="privacy-note">
+            Your details are only used to respond to your stay request at Woodbourne Resort.
+          </p>
+        </form>
+
+        <!-- Confirmation Panel -->
+        <div id="confirmBox" class="confirm-box hidden">
+          <p class="confirm-title">Ready to send</p>
+          <p class="confirm-ref">Reference: <strong id="refOutput"></strong></p>
+          <p class="confirm-sub" id="confirmText"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
